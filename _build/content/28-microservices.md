@@ -83,7 +83,7 @@ prereq: [apis, pubsub, timeouts-retries, observability]
 Η ομάδα Payments μετονομάζει το `amount` σε `amount_cents`. Τα δικά τους tests περνούν, κάνουν deploy — και κάθε checkout στο Orders αρχίζει να αποτυγχάνει. Τα ανεξάρτητα deploys δουλεύουν μόνο αν οι ομάδες δεν μπορούν να σπάσουν η μία την άλλη κατά λάθος.
 
 Με **consumer-driven contract tests**, το Orders δημοσιεύει ακριβώς ποια πεδία χρησιμοποιεί. Το build του Payments τρέχει αυτά τα contracts πριν από κάθε release, και αυτή η αλλαγή μπλοκάρεται στο CI αντί στην παραγωγή.
-> Συνδύασε τα contracts με τους κανόνες εκδόσεων API από το κεφάλαιο REST: πρόσθεσε πεδία ελεύθερα, αφαίρεσέ τα μόνο όταν δεν τα χρειάζεται κανένα contract.
+> Συνδύασε τα contracts με τους κανόνες εκδόσεων από το κεφάλαιο APIs: πρόσθεσε πεδία ελεύθερα, αφαίρεσέ τα μόνο όταν δεν τα χρειάζεται κανένα contract.
 
 @step 10 Ποιο να διαλέξεις;
 | | Monolith | Microservices |
@@ -134,7 +134,7 @@ prereq: [apis, pubsub, timeouts-retries, observability]
 | Joins / οθόνες με δεδομένα πολλών υπηρεσιών | Τοπικά read models (CQRS), API composition, BFF | Αυτό το κεφάλαιο |
 | Αποτυχίες εξαρτήσεων | Timeouts, retries, circuit breakers, bulkheads | Timeouts & Retries |
 | Debugging σε πολλές υπηρεσίες | Distributed tracing, κεντρικά logs | Observability |
-| Ασφαλής ανεξάρτητη εξέλιξη | Contract tests, εκδόσεις API | Αυτό, REST/RPC, Testing |
+| Ασφαλής ανεξάρτητη εξέλιξη | Contract tests, εκδόσεις API | Αυτό, APIs, Testing |
 | Deploys πολλών υπηρεσιών | CI/CD, containers, Kubernetes | CI/CD |
 
 ```dg Ο strangler fig: το gateway στέλνει μόνο τα /payments/* στη νέα υπηρεσία· όλα τα άλλα πηγαίνουν ακόμα στον monolith, που συρρικνώνεται σταδιακά.

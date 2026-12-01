@@ -128,6 +128,10 @@ prereq: [sql-nosql, consensus]
 | **Phantom** | Νέες γραμμές εμφανίζονται και αλλάζουν το αποτέλεσμα ενός query | «Δεν υπάρχει κράτηση» → δύο inserts | Serializable, unique constraint, κλείδωμα γονικής γραμμής |
 | **Write skew** | Δύο transactions διαβάζουν το ίδιο, γράφουν **διαφορετικές** γραμμές, και μαζί παραβιάζουν κανόνα | Δύο γιατροί φεύγουν από βάρδια γιατί «υπάρχει κι άλλος» | Serializable, ρητό lock, constraint |
 
+:::note Μια διαφορά ανάμεσα στις βάσεις (βήμα 8)
+Το σενάριο «FOR UPDATE σε γραμμή που δεν υπάρχει» οδηγεί σε διπλή κράτηση στην PostgreSQL και σε κάθε βάση στο read committed. Στο **repeatable read της MySQL/InnoDB** το ίδιο query βάζει **gap locks** (κλειδώνει και το «κενό» όπου θα έμπαινε η γραμμή): τα δύο transactions καταλήγουν σε deadlock και η βάση ακυρώνει το ένα. Δεν βασίζεσαι σε αυτή τη λεπτομέρεια· το unique constraint δουλεύει παντού.
+:::
+
 ## Πώς υλοποιούνται: MVCC
 
 Οι περισσότερες σύγχρονες βάσεις (PostgreSQL, MySQL InnoDB, Oracle) χρησιμοποιούν **MVCC (Multi-Version Concurrency Control)**: κάθε ενημέρωση δημιουργεί μια **νέα έκδοση** της γραμμής αντί να γράψει πάνω στην παλιά. Κάθε transaction βλέπει ένα **snapshot** — τις εκδόσεις που ήταν committed όταν ξεκίνησε (ή όταν ξεκίνησε το statement, στο read committed). Έτσι:

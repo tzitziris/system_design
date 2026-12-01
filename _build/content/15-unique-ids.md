@@ -157,7 +157,7 @@ panel "64-bit Snowflake id" icon=hash "1 bit    πρόσημο (πάντα 0)" "
 - Το **Instagram** παράγει ids μέσα στην PostgreSQL: 41 bits χρόνου + 13 bits **shard id** + 10 bits sequence. Έτσι από το id ξέρεις και σε ποιο shard ζει η γραμμή.
 - Το **Discord** χρησιμοποιεί Snowflakes με epoch την 1η Ιανουαρίου 2015· από το id ενός μηνύματος βρίσκεις πότε δημιουργήθηκε.
 - Το **MongoDB ObjectId** (12 bytes) περιέχει timestamp, τυχαία τιμή ανά process και μετρητή — ίδια φιλοσοφία.
-- Οι νεότερες εκδόσεις της **PostgreSQL** προσθέτουν εγγενή παραγωγή UUID v7.
+- Η **PostgreSQL 18** (2025) πρόσθεσε εγγενή συνάρτηση `uuidv7()`· σε παλαιότερες εκδόσεις χρειάζεται extension ή παραγωγή στην εφαρμογή.
 :::
 
 :::analogy Τα χαρτάκια προτεραιότητας

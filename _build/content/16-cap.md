@@ -233,4 +233,4 @@ l r c kind=req bounce heads=both
 - AP: συχνά **eventual** + επίλυση συγκρούσεων: LWW (χάνει), version vectors, CRDTs, merge
 - **Ποτέ wall clocks** για σειρά → εκδόσεις / Lamport / version vectors
 - **Quorum:** W + R > N (N=3: W=2,R=2)· read repair, anti-entropy, hinted handoff
-- Φάσμα: linearizable > causal > read-your-writes > monotonic > eventual
+- Φάσμα: linearizable > causal > {read-your-writes, monotonic reads} > eventual (τα δύο στις αγκύλες είναι ανεξάρτητες εγγυήσεις, όχι το ένα ισχυρότερο από το άλλο)

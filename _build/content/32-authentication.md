@@ -157,7 +157,7 @@ l auth ses elbow kind=write heads=both label="issue"
 |---|---|---|---|
 | SMS OTP | Μέτρια (SIM swap) | ✗ | Υψηλή |
 | TOTP εφαρμογή | Υψηλή | ✗ | Μέτρια |
-| Push έγκριση | Υψηλή (προσοχή στο «MFA fatigue») | ✗ (εκτός με number matching) | Υψηλή |
+| Push έγκριση | Υψηλή (προσοχή στο «MFA fatigue») | ✗ (το number matching περιορίζει το MFA fatigue, όχι το phishing σε πραγματικό χρόνο) | Υψηλή |
 | Hardware key (FIDO2) | Πολύ υψηλή | ✓ | Μέτρια |
 | **Passkey** | Πολύ υψηλή | ✓ | Πολύ υψηλή |
 

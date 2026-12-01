@@ -144,7 +144,7 @@ l sst cmp heads=both style=dashed
 1. Ο engine ξεκινά και διαβάζει το τελευταίο **checkpoint**: «όλες οι αλλαγές μέχρι τη θέση X του log είναι στις σελίδες».
 2. Διαβάζει το **WAL από τη θέση X** και μετά, και επαναλαμβάνει (redo) κάθε καταγεγραμμένη αλλαγή.
 3. Transactions που δεν είχαν κάνει commit αναιρούνται (undo) — ή απλώς αγνοούνται, ανάλογα με τον σχεδιασμό.
-4. Οι torn pages επιδιορθώνονται από πλήρη αντίγραφα σελίδων που γράφτηκαν στο log (π.χ. «full page writes» στην PostgreSQL, «doublewrite buffer» στο InnoDB).
+4. Οι torn pages επιδιορθώνονται από πλήρη αντίγραφα σελίδων: στην PostgreSQL γράφονται μέσα στο ίδιο το WAL («full page writes»), ενώ το InnoDB τα γράφει πρώτα σε ξεχωριστή περιοχή, το «doublewrite buffer».
 5. Η βάση δέχεται ξανά συνδέσεις.
 
 :::note Το WAL κάνει πολύ περισσότερα από την ανάκαμψη
@@ -166,7 +166,7 @@ l sst cmp heads=both style=dashed
 :::
 
 :::example Από πραγματικά συστήματα
-- Το **RocksDB** (της Meta, βασισμένο στο LevelDB της Google) είναι ένας ενσωματώσιμος LSM engine που χρησιμοποιείται από CockroachDB, TiKV, Kafka Streams, MyRocks και πολλά ακόμα.
+- Το **RocksDB** (της Meta, βασισμένο στο LevelDB της Google) είναι ένας ενσωματώσιμος LSM engine που χρησιμοποιείται από TiKV (TiDB), Kafka Streams, MyRocks και πολλά ακόμα. Η CockroachDB το χρησιμοποιούσε μέχρι το 2020· σήμερα τρέχει στο **Pebble**, έναν δικό της LSM engine εμπνευσμένο από αυτό.
 - Η **Meta** μετέφερε μεγάλο μέρος της MySQL υποδομής της σε **MyRocks** (MySQL με RocksDB) για να μειώσει τον αποθηκευτικό χώρο περίπου στο μισό σε σχέση με το InnoDB.
 - Τα **Bigtable** (Google, 2006) και **Cassandra** (Facebook, 2008) έκαναν δημοφιλή τα LSM-trees σε κατανεμημένα συστήματα.
 - Το **Parquet** και το **ORC** είναι columnar formats αρχείων που χρησιμοποιούνται σε data lakes (Spark, Trino, Athena).

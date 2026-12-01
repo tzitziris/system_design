@@ -83,7 +83,7 @@ prereq: [storage-engines, pubsub, queues]
 Ένα κινητό βλέπει videos στο μετρό χωρίς σήμα και ανεβάζει τις προβολές του δύο ώρες αργότερα. Πρέπει να μετρήσουν για τις 12:04, όταν συνέβησαν, ή για τώρα, όταν έφτασαν; Και ένα ασταθές δίκτυο κάνει κάποια κινητά να στέλνουν το ίδιο event δύο φορές.
 
 Οι stream processors χρησιμοποιούν **event time** (πότε συνέβη), ένα **watermark** για να αποφασίσουν πότε ένα window είναι αρκετά πλήρες για να δημοσιευτεί, μια πολιτική για τα «καθυστερημένα», και ένα **event id** για να απορρίπτουν διπλότυπα.
-> Το «exactly-once» στο streaming σημαίνει **checkpoints συν idempotent εγγραφές** — το ίδιο μάθημα με τις ουρές, σε δισεκατομμύρια events την ημέρα.
+> Το «exactly-once» στο streaming σημαίνει **checkpoints συν idempotent εγγραφές** — η ίδια αρχή με τις ουρές, σε δισεκατομμύρια events την ημέρα.
 
 @step 10 Περίπτωση: ο processor μένει πίσω
 Ένα live stream μιας διασημότητας τριπλασιάζει την κίνηση για μία ώρα. Ο stream processor δεν προλαβαίνει, και τα ανεπεξέργαστα events στοιβάζονται στο stream: το **consumer lag** φτάνει τα 4 λεπτά και τα 18 εκατομμύρια events.
@@ -181,7 +181,7 @@ l wh dash style=dashed
 
 :::example Από πραγματικά συστήματα
 - Η **Google** δημοσίευσε το **MapReduce** (2004)· ο ανοιχτός «κλώνος» **Hadoop** και αργότερα το **Spark** έφεραν το batch processing σε όλους.
-- Η **LinkedIn** (Kafka) και η **Uber** (Flink) επεξεργάζονται τρισεκατομμύρια events την ημέρα σε streaming pipelines.
+- Η **LinkedIn** και η **Uber** περνούν τρισεκατομμύρια μηνύματα την ημέρα από Kafka· η Uber τρέχει μεγάλο μέρος της stream επεξεργασίας της σε **Flink**.
 - Ο όρος **lambda architecture** προέρχεται από τον Nathan Marz (Twitter/Storm)· η **kappa architecture** από τον Jay Kreps (Kafka), ως απλούστευση με ένα μόνο stream.
 - Το **Redis** προσφέρει HyperLogLog (`PFADD`/`PFCOUNT`)· το **BigQuery** έχει `APPROX_COUNT_DISTINCT`.
 :::
