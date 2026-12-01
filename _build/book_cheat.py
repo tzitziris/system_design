@@ -63,7 +63,7 @@ def make(chs):
     n = sum(1 for _, lid in order if chs.get(lid) and chs[lid].get('cheat'))
     html = (f'<!doctype html><html lang="el"><head><meta charset="utf-8"><title>System Design — Cheat Sheet</title>'
             f'<style>{fonts.font_css()}{CSS}</style></head><body>'
-            f'<div class="cs-head"><h1>System Design · Cheat Sheet</h1><span>Ελληνική έκδοση · {n}/40 κεφάλαια · πηγή: designed-to-scale.vercel.app (Dilum Sanjaya) · συνοδεύει το System-Design-Handbook.pdf</span></div>'
+            f'<div class="cs-head"><h1>System Design · Cheat Sheet</h1><span>Ελληνική έκδοση · {n}/40 κεφάλαια · συνοδεύει το System-Design-Handbook.pdf</span></div>'
             f'<div class="cols">{"".join(parts)}</div></body></html>')
     h = os.path.join(HERE, 'out', 'cheatsheet.html')
     open(h, 'w', encoding='utf-8').write(html)
@@ -81,7 +81,7 @@ def make(chs):
         tw.append((page.rect.width - 9 * 2.8346 - font.text_length(s, 6.5), page.rect.height - 4 * 2.8346), s, font=font, fontsize=6.5)
         tw.write_text(page, color=(.55, .56, .6))
     doc.set_toc([])
-    doc.set_metadata({'title': 'System Design — Cheat Sheet (ελληνική έκδοση)', 'author': 'Βασισμένο στο μάθημα του Dilum Sanjaya'})
+    doc.set_metadata({'title': 'System Design — Cheat Sheet (ελληνική έκδοση)', 'author': ''})
     out = os.path.join(ROOT, 'System-Design-Cheat-Sheet.pdf')
     doc.save(out, garbage=3, deflate=True)
     print('saved', out, len(doc), 'pages')

@@ -54,8 +54,7 @@ def cover_html():
             f'μέχρι τον σχεδιασμό ενός chat για εκατομμύρια χρήστες. Με διαγράμματα βήμα-βήμα, trade-offs, λάθη, ερωτήσεις συνέντευξης και ασκήσεις.</div>'
             f'<div class="cv-stats"><div><b>9</b>μέρη</div><div><b>40</b>κεφάλαια</div><div><b>{nsteps}</b>διαγράμματα βημάτων</div><div><b>150+</b>όροι γλωσσαρίου</div></div>'
             f'<div class="cv-art">{svg}</div>'
-            f'<div class="cv-foot"><div>Βασισμένο στο διαδραστικό μάθημα <b>System Design</b> του <b>Dilum Sanjaya</b><br>'
-            f'designed-to-scale.vercel.app · ελληνική απόδοση, επέκταση και νέα διαγράμματα</div><div style="text-align:right">Έκδοση 1.0<br>Δεκέμβριος 2026</div></div>'
+            f'<div class="cv-foot"><div>Οπτικό εγχειρίδιο<br>σχεδίασης κατανεμημένων συστημάτων</div><div style="text-align:right">Έκδοση 1.0<br>Δεκέμβριος 2026</div></div>'
             f'</div></section>')
 
 
@@ -76,7 +75,7 @@ def toc_html(toc, pages=None):
 def page_html(body, toc, pages=None):
     css = fonts.font_css() + open(os.path.join(HERE, 'templates', 'diagram.css')).read() + open(os.path.join(HERE, 'templates', 'book.css')).read()
     return (f'<!doctype html><html lang="el"><head><meta charset="utf-8"><title>System Design — Εγχειρίδιο</title>'
-            f'<meta name="author" content="Ελληνική έκδοση βασισμένη στο μάθημα του Dilum Sanjaya">'
+            f''
             f'<style>{css}</style></head><body>{diagram.defs_svg()}{cover_html()}{toc_html(toc, pages)}{"".join(body)}</body></html>')
 
 
@@ -272,7 +271,7 @@ def finalize(pdf_in, toc, seq, toc_pages, pdf_out):
             tw.append((W - 20 * 2.8346 - rw, 11 * 2.8346), right, font=font_r, fontsize=7.6)
             page.draw_line((20 * 2.8346, 12.8 * 2.8346), (W - 20 * 2.8346, 12.8 * 2.8346), color=(0.86, 0.84, 0.80), width=0.5)
         tw.write_text(page, color=grey)
-    doc.set_metadata({'title': 'System Design — Εγχειρίδιο (ελληνική έκδοση)', 'author': 'Ελληνική απόδοση & επέκταση· πρωτότυπο μάθημα: Dilum Sanjaya',
+    doc.set_metadata({'title': 'System Design — Εγχειρίδιο (ελληνική έκδοση)', 'author': '',
                       'subject': 'System Design: από έναν server σε εκατομμύρια χρήστες', 'keywords': 'system design, scaling, caching, sharding, replication, CAP',
                       'creator': 'build.py (Chrome + PyMuPDF)', 'producer': 'PyMuPDF'})
     doc.set_page_labels([{'startpage': 0, 'prefix': '', 'style': 'D', 'firstpagenum': 1}])

@@ -54,12 +54,12 @@ def make(chs):
     titles = {lid: f'{no:02d}. {C.LESSONS[lid]["title"]}' for no, (m, lid) in enumerate(order, 1)}
     today = datetime.date.today().isoformat()
     L = ['---', 'title: System Design — Σημειώσεις μελέτης', 'aliases: [System Design Notes, Σημειώσεις System Design]',
-         'tags: [system-design, σημειώσεις, επανάληψη]', 'source: https://designed-to-scale.vercel.app',
+         'tags: [system-design, σημειώσεις, επανάληψη]',
          f'updated: {today}', f'chapters: {len(chs)}/40', '---', '',
          '# System Design — Σημειώσεις μελέτης', '',
          '> [!info] Πώς να τις χρησιμοποιήσεις',
          '> Συμπυκνωμένες σημειώσεις επανάληψης για κάθε κεφάλαιο του *System-Design-Handbook.pdf*: σύνοψη, βασικοί ορισμοί, «να θυμάσαι» και ερωτήσεις αυτοεξέτασης με κρυμμένες απαντήσεις (κάνε κλικ στο βέλος του callout). '
-         'Οι σύνδεσμοι `[[#…]]` οδηγούν σε άλλα κεφάλαια μέσα στο ίδιο αρχείο. Πρωτότυπο μάθημα: Dilum Sanjaya, designed-to-scale.vercel.app.', '',
+         'Οι σύνδεσμοι `[[#…]]` οδηγούν σε άλλα κεφάλαια μέσα στο ίδιο αρχείο.', '',
          '## Περιεχόμενα', '']
     for m in C.MODULES:
         ls = [l['id'] for l in m['lessons'] if l['id'] in chs]
@@ -77,7 +77,7 @@ def make(chs):
             ch = chs[lid]
             meta = ch['meta']
             L += [f'### {titles[lid]}', '',
-                  f'#system-design/{TAG[m["id"]]} · *{meta.get("el", "")}* · επίπεδο: {C.LEVEL_EL.get(C.LESSONS[lid]["level"])} · [μάθημα](https://designed-to-scale.vercel.app/#/{lid}/1)', '',
+                  f'#system-design/{TAG[m["id"]]} · *{meta.get("el", "")}* · επίπεδο: {C.LEVEL_EL.get(C.LESSONS[lid]["level"])}', '',
                   f'> [!abstract] Σύνοψη', f'> {meta.get("summary", "")}', '']
             pre = [p for p in (meta.get('prereq') or []) if p in titles]
             if pre:

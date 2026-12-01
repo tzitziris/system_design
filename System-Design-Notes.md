@@ -2,7 +2,6 @@
 title: System Design — Σημειώσεις μελέτης
 aliases: [System Design Notes, Σημειώσεις System Design]
 tags: [system-design, σημειώσεις, επανάληψη]
-source: https://designed-to-scale.vercel.app
 updated: 2026-12-01
 chapters: 40/40
 ---
@@ -10,7 +9,7 @@ chapters: 40/40
 # System Design — Σημειώσεις μελέτης
 
 > [!info] Πώς να τις χρησιμοποιήσεις
-> Συμπυκνωμένες σημειώσεις επανάληψης για κάθε κεφάλαιο του *System-Design-Handbook.pdf*: σύνοψη, βασικοί ορισμοί, «να θυμάσαι» και ερωτήσεις αυτοεξέτασης με κρυμμένες απαντήσεις (κάνε κλικ στο βέλος του callout). Οι σύνδεσμοι `[[#…]]` οδηγούν σε άλλα κεφάλαια μέσα στο ίδιο αρχείο. Πρωτότυπο μάθημα: Dilum Sanjaya, designed-to-scale.vercel.app.
+> Συμπυκνωμένες σημειώσεις επανάληψης για κάθε κεφάλαιο του *System-Design-Handbook.pdf*: σύνοψη, βασικοί ορισμοί, «να θυμάσαι» και ερωτήσεις αυτοεξέτασης με κρυμμένες απαντήσεις (κάνε κλικ στο βέλος του callout). Οι σύνδεσμοι `[[#…]]` οδηγούν σε άλλα κεφάλαια μέσα στο ίδιο αρχείο.
 
 ## Περιεχόμενα
 
@@ -34,7 +33,7 @@ chapters: 40/40
 
 ### 01. How a Request Travels
 
-#system-design/foundations · *Το ταξίδι ενός request* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/request-lifecycle/1)
+#system-design/foundations · *Το ταξίδι ενός request* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Ακολουθούμε ένα φόρτωμα σελίδας, βήμα-βήμα και «hop» προς «hop», για να ανακαλύψουμε πού πηγαίνει πραγματικά ο χρόνος.
@@ -109,7 +108,7 @@ chapters: 40/40
 
 ### 02. Latency & Throughput
 
-#system-design/foundations · *Δύο ερωτήματα για την ταχύτητα* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/latency-throughput/1)
+#system-design/foundations · *Δύο ερωτήματα για την ταχύτητα* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Δύο διαφορετικές ερωτήσεις για την «ταχύτητα» — και γιατί οι πολυάσχολοι servers επιβραδύνονται πολύ πριν γεμίσουν.
@@ -127,7 +126,7 @@ chapters: 40/40
 
 - **Throughput** — **Throughput** (διεκπεραιωτική ικανότητα) είναι το πλήθος των εργασιών που ολοκληρώνει ένα σύστημα ανά μονάδα χρόνου — συνήθως **requests per second (req/s ή RPS)**, ή queries per second (**QPS**) για βάσεις δεδομένων.
 - **Utilization** — **Utilization** (βαθμός αξιοποίησης) είναι το ποσοστό του χρόνου που ένας πόρος (CPU, δίσκος, server) είναι απασχολημένος. Στο 70%, ένας server δουλεύει 7 στα 10 δευτερόλεπτα· στο 100% δεν έχει ποτέ ελεύθερο χρόνο.
-- **Percentiles (p50, p95, p99)** — Το **p50** (median) είναι ο χρόνος που ξεπερνά το 50% των requests. Το **p99** είναι ο χρόνος που ξεπερνά μόνο το 1% — δηλαδή «η ουρά» (**tail latency**). Τα percentiles περιγράφουν την κατανομή πολύ καλύτερα από τον μέσο όρο.
+- **Percentiles (p50, p95, p99)** — Το **p50** (median, διάμεσος) είναι ο χρόνος μέσα στον οποίο ολοκληρώνεται το 50% των requests — το άλλο μισό είναι πιο αργό. Το **p99** είναι ο χρόνος μέσα στον οποίο ολοκληρώνεται το 99%· μόνο 1 στα 100 requests είναι πιο αργό — αυτή είναι «η ουρά» (**tail latency**). Τα percentiles περιγράφουν την κατανομή πολύ καλύτερα από τον μέσο όρο.
 
 #### Η πορεία του μαθήματος
 
@@ -167,10 +166,10 @@ chapters: 40/40
 > Latency είναι πόσο κρατά ένα request· throughput πόσα ολοκληρώνονται ανά δευτερόλεπτο. Το batching αυξάνει το throughput (λιγότερο overhead ανά εγγραφή) αλλά αυξάνει τη latency κάθε εγγραφής, που περιμένει να γεμίσει το batch. Αντίστροφα, η επεξεργασία κάθε request αμέσως, με μικρές ουρές, δίνει χαμηλή latency αλλά μικρότερη αποδοτικότητα.
 
 > [!question]- Γιατί δεν τρέχουμε τους servers στο 95% CPU για να εξοικονομήσουμε κόστος;
-> Λόγω της θεωρίας ουρών: η latency μεγαλώνει περίπου ως 1/(1−ρ). Στο 95% κάθε request περιμένει κατά μέσο όρο ~20 φορές τον χρόνο εξυπηρέτησης και κάθε ριπή δημιουργεί ουρές που δεν αδειάζουν. Επιπλέον, χωρίς περιθώριο δεν αντέχουμε την απώλεια ενός server (το φορτίο του μοιράζεται στους υπόλοιπους).
+> Λόγω της θεωρίας ουρών: η latency μεγαλώνει περίπου ως 1/(1−ρ). Στο 95% ο μέσος χρόνος απόκρισης γίνεται ~20 φορές ο χρόνος εξυπηρέτησης και κάθε ριπή δημιουργεί ουρές που δεν αδειάζουν. Επιπλέον, χωρίς περιθώριο δεν αντέχουμε την απώλεια ενός server (το φορτίο του μοιράζεται στους υπόλοιπους).
 
 > [!question]- Η υπηρεσία σου καλεί 50 backends παράλληλα για κάθε request. Το p99 κάθε backend είναι 200 ms. Τι latency περιμένεις και πώς θα τη βελτίωνες;
-> Η πιθανότητα τουλάχιστον ένα από τα 50 να είναι στο p99 είναι 1 − 0,99⁵⁰ ≈ 40%, άρα σχεδόν μισά requests θα κάνουν ~200 ms ή περισσότερο. Βελτιώσεις: hedged requests, μείωση fan-out, timeouts με μερικά αποτελέσματα, βελτίωση του p99 των backends (π.χ. απομόνωση αργών εργασιών, GC tuning).
+> Η πιθανότητα τουλάχιστον ένα από τα 50 να είναι στο p99 είναι 1 − 0,99⁵⁰ ≈ 40%, άρα περίπου 4 στα 10 requests θα κάνουν ~200 ms ή περισσότερο. Βελτιώσεις: hedged requests, μείωση fan-out, timeouts με μερικά αποτελέσματα, βελτίωση του p99 των backends (π.χ. απομόνωση αργών εργασιών, GC tuning).
 
 > [!question]- Πώς θα διαστασιολογούσες ένα thread pool για μια υπηρεσία με 2.000 req/s και latency 50 ms;
 > Little's Law: 2.000 × 0,05 = 100 requests εν πτήσει. Θα έβαζα περιθώριο για ριπές και επιβράδυνση εξαρτήσεων (π.χ. 150–200 threads) αλλά και timeouts, ώστε μια αργή εξάρτηση να μην εξαντλεί το pool.
@@ -189,7 +188,7 @@ chapters: 40/40
 
 ### 03. Napkin Math
 
-#system-design/foundations · *Υπολογισμοί «στο πόδι»* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/napkin-math/1)
+#system-design/foundations · *Υπολογισμοί «στο πόδι»* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Μετατρέπουμε μια ιδέα προϊόντος σε servers και terabytes, με πράξεις που χωρούν σε μια χαρτοπετσέτα.
@@ -244,7 +243,7 @@ chapters: 40/40
 > Υποθέσεις: κάθε χρήστης ανοίγει το timeline 20 φορές/ημέρα και γράφει 2 posts. Reads: 200M × 20 = 4 δισ./ημέρα ÷ 10⁵ ≈ 40.000 req/s, αιχμή ~100.000. Writes: 400M/ημέρα ≈ 4.000/s, αιχμή ~10.000. Η αναλογία ~10:1 σε reads δείχνει caching timelines και fan-out στρατηγικές (βλ. Design a News Feed).
 
 > [!question]- Πόσο αποθηκευτικό χώρο χρειάζεται μια υπηρεσία video που δέχεται 500 ώρες video το λεπτό;
-> 500 ώρες/λεπτό × 1.440 λεπτά ≈ 720.000 ώρες/ημέρα. Αν μια ώρα σε πολλαπλές αναλύσεις είναι ~3 GB: ~2 PB/ημέρα, ~750 PB/έτος, πριν από replication. Το συμπέρασμα: object storage σε τεράστια κλίμακα, tiering (κρύα αποθήκευση για παλιά/σπάνια videos) και CDN για τη διανομή.
+> 500 ώρες/λεπτό × 1.440 λεπτά ≈ 720.000 ώρες/ημέρα. Αν μια ώρα σε πολλαπλές αναλύσεις είναι ~3 GB: ~2,2 PB/ημέρα, ~800 PB/έτος, πριν από replication. Το συμπέρασμα: object storage σε τεράστια κλίμακα, tiering (κρύα αποθήκευση για παλιά/σπάνια videos) και CDN για τη διανομή.
 
 > [!question]- Γιατί σχεδιάζουμε για την αιχμή και όχι για τον μέσο όρο; Τι κάνεις αν η αιχμή είναι 50× τον μέσο όρο;
 > Επειδή το σύστημα πρέπει να αντέχει όταν το χρησιμοποιούν οι περισσότεροι. Για ακραίες αιχμές (π.χ. πώληση εισιτηρίων): autoscaling με προθέρμανση, ουρές (virtual waiting room), caching στατικού περιεχομένου, rate limiting και αποσύνδεση των εργασιών που μπορούν να γίνουν ασύγχρονα.
@@ -253,7 +252,7 @@ chapters: 40/40
 > 3M × 40 = 120M/ημέρα ÷ 10⁵ ≈ **1.200 req/s**· αιχμή ≈ **3.600 req/s**.
 
 > [!question]- Αν ένας server αντέχει 800 req/s, πόσους servers θα έβαζες για την παραπάνω αιχμή;
-> 3.600 ÷ 800 = 4,5 → 5, συν περιθώριο ~30% και N+1 → **7 servers**.
+> 3.600 ÷ 800 = 4,5 servers δουλεύοντας στο 100%. Για ~70% φόρτο στην αιχμή: 4,5 ÷ 0,7 ≈ 6,4 → **7 servers**. Έλεγχος N+1: αν χαθεί ένας, οι 6 που μένουν (4.800 req/s) αντέχουν ακόμα την αιχμή.
 
 > [!question]- Μια υπηρεσία αποθηκεύει 5M μηνύματα/ημέρα, 1 KB το καθένα, με 3 αντίγραφα. Πόσος χώρος για 5 χρόνια;
 > 5M × 1 KB = 5 GB/ημέρα × 365 ≈ 1,8 TB/έτος × 3 ≈ 5,5 TB/έτος × 5 ≈ **27 TB**.
@@ -269,7 +268,7 @@ chapters: 40/40
 
 ### 04. Vertical vs Horizontal Scaling
 
-#system-design/scaling · *Μεγαλύτερο μηχάνημα ή περισσότερα μηχανήματα;* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/vertical-horizontal/1)
+#system-design/scaling · *Μεγαλύτερο μηχάνημα ή περισσότερα μηχανήματα;* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Ο μοναδικός σου server «λιώνει». Αγοράζεις έναν μεγαλύτερο ή περισσότερους;
@@ -344,7 +343,7 @@ chapters: 40/40
 
 ### 05. Load Balancing
 
-#system-design/scaling · *Μία εξώπορτα για πολλούς servers* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/load-balancing/1)
+#system-design/scaling · *Μία εξώπορτα για πολλούς servers* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Μία εξώπορτα για πολλούς servers — και οι κανόνες για το ποιος παίρνει ποιο request.
@@ -420,7 +419,7 @@ chapters: 40/40
 
 ### 06. Stateless Services
 
-#system-design/scaling · *Κάθε server πρέπει να μπορεί να εξυπηρετήσει κάθε request* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/stateless/1)
+#system-design/scaling · *Κάθε server πρέπει να μπορεί να εξυπηρετήσει κάθε request* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Γιατί το επόμενο request πρέπει να δουλεύει σε οποιονδήποτε server — και πού πηγαίνει η κατάσταση (state) αντί γι' αυτό.
@@ -492,7 +491,7 @@ chapters: 40/40
 
 ### 07. Caching
 
-#system-design/scaling · *Κράτα τις απαντήσεις κάπου πολύ πιο γρήγορο* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/caching/1)
+#system-design/scaling · *Κράτα τις απαντήσεις κάπου πολύ πιο γρήγορο* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Κράτα τις απαντήσεις που ζητούνται περισσότερο κάπου πολύ πιο γρήγορο από τη βάση δεδομένων.
@@ -576,7 +575,7 @@ chapters: 40/40
 
 ### 08. Content Delivery
 
-#system-design/scaling · *Αντίγραφα κοντά στους χρήστες σου* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/cdn/1)
+#system-design/scaling · *Αντίγραφα κοντά στους χρήστες σου* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Αντέγραψε ό,τι κατεβάζουν όλοι σε servers κοντά στους χρήστες σου — και σταμάτα να παλεύεις με την ταχύτητα του φωτός.
@@ -654,7 +653,7 @@ chapters: 40/40
 
 ### 09. SQL vs NoSQL
 
-#system-design/data-storage · *Πίνακες, έγγραφα ή απλά κλειδιά* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/sql-nosql/1)
+#system-design/data-storage · *Πίνακες, έγγραφα ή απλά κλειδιά* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Πίνακες, έγγραφα ή απλά κλειδιά — σε τι είναι καλό κάθε είδος βάσης δεδομένων και τι θυσιάζει.
@@ -729,7 +728,7 @@ chapters: 40/40
 
 ### 10. Indexes
 
-#system-design/data-storage · *Το ευρετήριο που κάνει τα δευτερόλεπτα milliseconds* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/indexes/1)
+#system-design/data-storage · *Το ευρετήριο που κάνει τα δευτερόλεπτα milliseconds* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Γιατί το ίδιο query μπορεί να διαρκέσει δύο δευτερόλεπτα ή δύο milliseconds.
@@ -806,7 +805,7 @@ chapters: 40/40
 
 ### 11. Storage Engines
 
-#system-design/data-storage · *Τι κάνει πραγματικά η βάση με μια εγγραφή* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/storage-engines/1)
+#system-design/data-storage · *Τι κάνει πραγματικά η βάση με μια εγγραφή* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Τι κάνει πραγματικά μια βάση δεδομένων με την εγγραφή σου — και γιατί κάποιες είναι φτιαγμένες για αναγνώσεις και άλλες για εγγραφές.
@@ -882,7 +881,7 @@ chapters: 40/40
 
 ### 12. Replication
 
-#system-design/data-storage · *Αντίγραφα της βάσης σε πολλά μηχανήματα* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/replication/1)
+#system-design/data-storage · *Αντίγραφα της βάσης σε πολλά μηχανήματα* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Κράτα αντίγραφα της βάσης σε πολλά μηχανήματα — για περισσότερες αναγνώσεις και για επιβίωση.
@@ -957,7 +956,7 @@ chapters: 40/40
 
 ### 13. Sharding
 
-#system-design/data-storage · *Μοίρασε τα δεδομένα σε πολλά μηχανήματα* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/sharding/1)
+#system-design/data-storage · *Μοίρασε τα δεδομένα σε πολλά μηχανήματα* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Όταν τα δεδομένα ή οι εγγραφές ξεπερνούν ένα μηχάνημα, μοίρασέ τα σε πολλά.
@@ -1028,7 +1027,7 @@ chapters: 40/40
 
 ### 14. Consistent Hashing
 
-#system-design/data-storage · *Πρόσθεσε servers, μετακίνησε ελάχιστα δεδομένα* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/consistent-hashing/1)
+#system-design/data-storage · *Πρόσθεσε servers, μετακίνησε ελάχιστα δεδομένα* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Πρόσθεσε ή αφαίρεσε servers και μετακίνησε μόνο ένα μικρό κομμάτι των δεδομένων.
@@ -1093,14 +1092,14 @@ chapters: 40/40
 > Consistent: περίπου **1/10 = 10%**. Με modulo: περίπου **90%**.
 
 > [!question]- Στα διαγράμματα του κεφαλαίου οι γωνίες αυξάνονται αριστερόστροφα, άρα «δεξιόστροφα» σημαίνει «προς μικρότερες γωνίες». Με θέσεις A=100°, B=10°, C=280°, D=200°, σε ποιον server ανήκει το κλειδί στις 150°; Και στις 300°;
-> Στις 150° → ο πρώτος server προς μικρότερες γωνίες είναι ο **A (100°)** — όπως στο βήμα 8 του μαθήματος. Στις 300° → ο **C (280°)**.
+> Στις 150° → ο πρώτος server προς μικρότερες γωνίες είναι ο **A (100°)** — όπως στο βήμα 8 του Οδηγού βημάτων. Στις 300° → ο **C (280°)**.
 
 > [!question]- Με replication factor 3, πόσοι servers μπορούν να πέσουν ταυτόχρονα χωρίς να χαθεί κανένα κλειδί;
 > **2** (το κλειδί επιβιώνει όσο υπάρχει τουλάχιστον ένα από τα 3 αντίγραφα).
 
 ### 15. Unique IDs at Scale
 
-#system-design/data-storage · *Ένα όνομα για κάθε γραμμή, χωρίς κοινό μετρητή* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/unique-ids/1)
+#system-design/data-storage · *Ένα όνομα για κάθε γραμμή, χωρίς κοινό μετρητή* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Δίνουμε σε κάθε γραμμή ένα όνομα που κανείς άλλος δεν θα χρησιμοποιήσει ποτέ — χωρίς έναν μετρητή στον οποίο όλοι πρέπει να περιμένουν στην ουρά.
@@ -1179,7 +1178,7 @@ chapters: 40/40
 
 ### 16. CAP & Consistency
 
-#system-design/data-storage · *Σωστό ή διαθέσιμο, όταν σπάει το δίκτυο* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/cap/1)
+#system-design/data-storage · *Σωστό ή διαθέσιμο, όταν σπάει το δίκτυο* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Όταν το δίκτυο χωρίζεται, τα αντίγραφα των δεδομένων σου πρέπει να διαλέξουν ανάμεσα στο να είναι σωστά και στο να είναι διαθέσιμα.
@@ -1257,7 +1256,7 @@ chapters: 40/40
 
 ### 17. Consensus & Leader Election
 
-#system-design/data-storage · *Πώς μια ομάδα servers συμφωνεί σε μία αλήθεια* · επίπεδο: Προχωρημένο · [μάθημα](https://designed-to-scale.vercel.app/#/consensus/1)
+#system-design/data-storage · *Πώς μια ομάδα servers συμφωνεί σε μία αλήθεια* · επίπεδο: Προχωρημένο
 
 > [!abstract] Σύνοψη
 > Πώς μια ομάδα servers συμφωνεί σε έναν leader και μία ιστορία — ακόμα κι όταν κάποιοι δεν είναι προσβάσιμοι.
@@ -1343,7 +1342,7 @@ chapters: 40/40
 
 ### 18. Transactions & Isolation
 
-#system-design/data-storage · *Μία βάση σωστή, όταν πολλοί την αλλάζουν μαζί* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/transactions/1)
+#system-design/data-storage · *Μία βάση σωστή, όταν πολλοί την αλλάζουν μαζί* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Πώς μένει σωστή μία βάση όταν πολλά requests την αλλάζουν ταυτόχρονα — races, locks, isolation levels και constraints.
@@ -1430,7 +1429,7 @@ chapters: 40/40
 
 ### 19. Files & Media
 
-#system-design/data-storage · *Πού πηγαίνουν οι φωτογραφίες και τα videos* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/files/1)
+#system-design/data-storage · *Πού πηγαίνουν οι φωτογραφίες και τα videos* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Πού πηγαίνουν φωτογραφίες και videos αντί για τη βάση δεδομένων — και πώς φτάνουν εκεί και πίσω.
@@ -1516,7 +1515,7 @@ chapters: 40/40
 
 ### 20. REST, RPC & GraphQL
 
-#system-design/communication · *Τα συμβόλαια ανάμεσα σε προγράμματα* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/apis/1)
+#system-design/communication · *Τα συμβόλαια ανάμεσα σε προγράμματα* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Πώς ζητά ένα πρόγραμμα δεδομένα από ένα άλλο — REST, GraphQL και gRPC, σελιδοποίηση και εξέλιξη χωρίς να σπάνε οι clients.
@@ -1595,7 +1594,7 @@ chapters: 40/40
 
 ### 21. Message Queues
 
-#system-design/communication · *Δουλειά που δεν πρέπει να κάνει κανέναν να περιμένει* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/queues/1)
+#system-design/communication · *Δουλειά που δεν πρέπει να κάνει κανέναν να περιμένει* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Βγάλε την αργή δουλειά έξω από το request — βάλ' τη σε ουρά και άφησε workers να τη διεκπεραιώνουν με τον δικό τους ρυθμό.
@@ -1673,7 +1672,7 @@ chapters: 40/40
 
 ### 22. Pub/Sub & Events
 
-#system-design/communication · *Όταν ένα γεγονός πρέπει να πυροδοτεί πολλά άλλα* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/pubsub/1)
+#system-design/communication · *Όταν ένα γεγονός πρέπει να πυροδοτεί πολλά άλλα* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Ένα γεγονός, πολλές αντιδράσεις — πώς το publish/subscribe αποσυνδέει υπηρεσίες, και τι κοστίζει.
@@ -1750,7 +1749,7 @@ chapters: 40/40
 
 ### 23. Real-time Updates
 
-#system-design/communication · *Τα events μέχρι την οθόνη του χρήστη* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/realtime/1)
+#system-design/communication · *Τα events μέχρι την οθόνη του χρήστη* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Πώς φτάνει ένα νέο μήνυμα στην οθόνη αμέσως — polling, long polling, SSE και WebSockets, και πώς κλιμακώνονται.
@@ -1835,7 +1834,7 @@ chapters: 40/40
 
 ### 24. Redundancy & Failover
 
-#system-design/reliability · *Δύο από όλα — και να αποτυγχάνουν ανεξάρτητα* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/redundancy/1)
+#system-design/reliability · *Δύο από όλα — και να αποτυγχάνουν ανεξάρτητα* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Πώς ένα σύστημα επιβιώνει από την αποτυχία οποιουδήποτε μέρους του: redundancy, availability zones, failover, RTO/RPO και ασφαλείς αλλαγές.
@@ -1918,7 +1917,7 @@ chapters: 40/40
 
 ### 25. Rate Limiting
 
-#system-design/reliability · *Ένας κανόνας δικαιοσύνης για κοινή χωρητικότητα* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/rate-limiting/1)
+#system-design/reliability · *Ένας κανόνας δικαιοσύνης για κοινή χωρητικότητα* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Προστατεύουμε το σύστημα από πάρα πολλή κίνηση από έναν client — token buckets, sliding windows, κοινοί μετρητές, όρια ανά tenant και load shedding.
@@ -1996,7 +1995,7 @@ chapters: 40/40
 
 ### 26. Timeouts & Retries
 
-#system-design/reliability · *Όταν η υπηρεσία που καλείς έχει πρόβλημα* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/timeouts-retries/1)
+#system-design/reliability · *Όταν η υπηρεσία που καλείς έχει πρόβλημα* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Πώς μια αργή εξάρτηση γίνεται πλήρες outage — και πώς το σταματάς με timeouts, retries με backoff, circuit breakers, idempotency, deadlines και bulkheads.
@@ -2073,7 +2072,7 @@ chapters: 40/40
 
 ### 27. Observability
 
-#system-design/reliability · *Να ξέρεις τι συμβαίνει μέσα στο σύστημά σου* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/observability/1)
+#system-design/reliability · *Να ξέρεις τι συμβαίνει μέσα στο σύστημά σου* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Πώς βρίσκεις πού και γιατί κάτι πάει στραβά — metrics, SLOs, logs, distributed traces, χειρισμός incidents και post-mortems.
@@ -2156,7 +2155,7 @@ chapters: 40/40
 
 ### 28. Monolith vs Microservices
 
-#system-design/architecture · *Μία εφαρμογή ή πολλές μικρές υπηρεσίες;* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/microservices/1)
+#system-design/architecture · *Μία εφαρμογή ή πολλές μικρές υπηρεσίες;* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Πότε ένας monolith είναι η σωστή επιλογή, τι λύνουν (και τι κοστίζουν) τα microservices, και πώς μεταβαίνεις σταδιακά.
@@ -2238,7 +2237,7 @@ chapters: 40/40
 
 ### 29. Service Discovery & Gateways
 
-#system-design/architecture · *Πώς βρίσκουν οι υπηρεσίες η μία την άλλη* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/service-discovery/1)
+#system-design/architecture · *Πώς βρίσκουν οι υπηρεσίες η μία την άλλη* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Πώς βρίσκει μια υπηρεσία την άλλη όταν τα instances έρχονται και φεύγουν — registries, DNS, readiness, service mesh και API gateways.
@@ -2320,7 +2319,7 @@ chapters: 40/40
 
 ### 30. Sagas & Distributed Transactions
 
-#system-design/architecture · *Συνέπεια όταν μία ενέργεια απλώνεται σε πολλές υπηρεσίες* · επίπεδο: Προχωρημένο · [μάθημα](https://designed-to-scale.vercel.app/#/sagas/1)
+#system-design/architecture · *Συνέπεια όταν μία ενέργεια απλώνεται σε πολλές υπηρεσίες* · επίπεδο: Προχωρημένο
 
 > [!abstract] Σύνοψη
 > Πώς ολοκληρώνεις —ή αναιρείς— μια ενέργεια που απλώνεται σε πολλές υπηρεσίες με δικές τους βάσεις: two-phase commit, sagas, orchestration και choreography.
@@ -2401,7 +2400,7 @@ chapters: 40/40
 
 ### 31. Batch & Stream Processing
 
-#system-design/architecture · *Τεράστιοι όγκοι δεδομένων, τη νύχτα ή τη στιγμή που συμβαίνουν* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/batch-stream/1)
+#system-design/architecture · *Τεράστιοι όγκοι δεδομένων, τη νύχτα ή τη στιγμή που συμβαίνουν* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Πώς επεξεργάζεσαι δισεκατομμύρια events χωρίς να ρίξεις τη βάση παραγωγής — batch με MapReduce, stream processing με windows, skew, lag και αλγόριθμοι προσέγγισης.
@@ -2493,7 +2492,7 @@ chapters: 40/40
 
 ### 32. Authentication
 
-#system-design/security · *Ποιος είσαι; — να το αποδείξεις με ασφάλεια* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/authentication/1)
+#system-design/security · *Ποιος είσαι; — να το αποδείξεις με ασφάλεια* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Πώς επαληθεύεις ποιος είναι ένας χρήστης χωρίς να διαρρεύσουν κωδικοί — hashing, sessions, ασφαλής επαναφορά, credential stuffing, MFA, passkeys και identity providers.
@@ -2574,7 +2573,7 @@ chapters: 40/40
 
 ### 33. Authorization
 
-#system-design/security · *Τι επιτρέπεται να κάνει κάποιος* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/authorization/1)
+#system-design/security · *Τι επιτρέπεται να κάνει κάποιος* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Το να ξέρεις ποιος είναι κάποιος δεν σου λέει τι επιτρέπεται να κάνει — έλεγχοι ιδιοκτησίας, mass assignment, row-level security, RBAC/ReBAC, κεντρικές πολιτικές, least privilege, confused deputy και audit logs.
@@ -2661,7 +2660,7 @@ chapters: 40/40
 
 ### 34. Encryption & Secrets
 
-#system-design/security · *Δεδομένα στο δίκτυο, στον δίσκο — και τα ίδια τα κλειδιά* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/encryption/1)
+#system-design/security · *Δεδομένα στο δίκτυο, στον δίσκο — και τα ίδια τα κλειδιά* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Πώς προστατεύεις δεδομένα που ταξιδεύουν και δεδομένα που αποθηκεύονται — TLS, mTLS, κρυπτογράφηση at rest με KMS, περιστροφή κλειδιών, secrets managers, tokenization και end-to-end encryption.
@@ -2749,7 +2748,7 @@ chapters: 40/40
 
 ### 35. Testing
 
-#system-design/shipping · *Πώς ξέρεις ότι μια αλλαγή είναι ασφαλής* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/testing/1)
+#system-design/shipping · *Πώς ξέρεις ότι μια αλλαγή είναι ασφαλής* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Πώς απαντάς γρήγορα και κάθε φορά στο «τι άλλο χάλασε;» — unit, integration, contract και end-to-end tests, η πυραμίδα, flaky tests, load και failure testing.
@@ -2829,7 +2828,7 @@ chapters: 40/40
 
 ### 36. CI/CD & Deployments
 
-#system-design/shipping · *Από το commit στην παραγωγή, με ασφάλεια* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/cicd/1)
+#system-design/shipping · *Από το commit στην παραγωγή, με ασφάλεια* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Πώς φτάνει μια αλλαγή στην παραγωγή γρήγορα και με ασφάλεια — continuous integration, αμετάβλητα artifacts, continuous delivery, blue-green, canaries, expand/contract migrations, feature flags και DORA metrics.
@@ -2917,7 +2916,7 @@ chapters: 40/40
 
 ### 37. HLD & LLD
 
-#system-design/whole-systems · *Ένα σύστημα, δύο επίπεδα ζουμ* · επίπεδο: Αρχάριο · [μάθημα](https://designed-to-scale.vercel.app/#/hld-lld/1)
+#system-design/whole-systems · *Ένα σύστημα, δύο επίπεδα ζουμ* · επίπεδο: Αρχάριο
 
 > [!abstract] Σύνοψη
 > Ο high-level σχεδιασμός (ο χάρτης του συστήματος) και ο low-level σχεδιασμός (το εσωτερικό κάθε κουτιού) — τι αποφασίζει ο καθένας, πού συναντώνται, και πώς δουλεύεις από πάνω προς τα κάτω.
@@ -2989,7 +2988,7 @@ chapters: 40/40
 
 ### 38. Design a URL Shortener
 
-#system-design/whole-systems · *Μελέτη περίπτωσης: ένας σύντομος σύνδεσμος για κάθε URL* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/design-url-shortener/1)
+#system-design/whole-systems · *Μελέτη περίπτωσης: ένας σύντομος σύνδεσμος για κάθε URL* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Η πρώτη πλήρης μελέτη, από μια φράση-περιγραφή μέχρι ολοκληρωμένο σχεδιασμό: απαιτήσεις, αριθμοί, κωδικοί base62, caching, 301/302, key-value storage, μέτρηση κλικ και κατάχρηση.
@@ -3066,7 +3065,7 @@ chapters: 40/40
 
 ### 39. Design a News Feed
 
-#system-design/whole-systems · *Μελέτη περίπτωσης: η αρχική σελίδα ενός κοινωνικού δικτύου* · επίπεδο: Μέσο · [μάθημα](https://designed-to-scale.vercel.app/#/design-news-feed/1)
+#system-design/whole-systems · *Μελέτη περίπτωσης: η αρχική σελίδα ενός κοινωνικού δικτύου* · επίπεδο: Μέσο
 
 > [!abstract] Σύνοψη
 > Δεύτερη μελέτη: πώς χτίζεις ένα home feed για 200 εκατ. χρήστες — fan-out on read ή on write, ids αντί για posts, το πρόβλημα των διασημοτήτων, ανενεργοί χρήστες, cursors και ανάκαμψη της cache.
@@ -3148,7 +3147,7 @@ chapters: 40/40
 
 ### 40. Design a Chat System
 
-#system-design/whole-systems · *Μελέτη περίπτωσης: ένα chat όπου κάθε μήνυμα φτάνει, με σειρά, μία φορά* · επίπεδο: Προχωρημένο · [μάθημα](https://designed-to-scale.vercel.app/#/design-chat/1)
+#system-design/whole-systems · *Μελέτη περίπτωσης: ένα chat όπου κάθε μήνυμα φτάνει, με σειρά, μία φορά* · επίπεδο: Προχωρημένο
 
 > [!abstract] Σύνοψη
 > Τρίτη μελέτη: chat ένας-προς-έναν και ομαδικό για 50 εκατ. χρήστες — WebSocket gateways, registry συνδέσεων, «πρώτα αποθήκευση», αριθμοί ακολουθίας, sync με cursor, idempotency, ομάδες, presence και καταιγίδες επανασύνδεσης.

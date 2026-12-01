@@ -166,12 +166,12 @@ def chapter_html(ctx, no, module, lid, ch, toc):
                f'<p class="ch-el">{esc(el)}</p>'
                f'<p class="ch-sum">{esc(meta.get("summary", lesson["summary"]))}</p>'
                f'<div class="ch-meta"><span>{diagram.inline_icon("signal", 13)} {C.LEVEL_EL.get(lesson["level"], lesson["level"])}</span>'
-               f'<span>{diagram.inline_icon("clock", 13)} ~{lesson["minutes"]} λεπτά στο πρωτότυπο</span>'
+               f'<span>{diagram.inline_icon("clock", 13)} ~{lesson["minutes"]} λεπτά</span>'
                f'<span>{diagram.inline_icon("listOrdered", 13)} {len(steps)} βήματα · {len(steps)} διαγράμματα</span>'
-               f'<span class="src">{diagram.inline_icon("globe", 13)} <a href="{SITE}/#/{lid}/1">{SITE.replace("https://", "")}/#/{lid}</a></span></div>'
+               f'</div>'
                f'<div class="goals"><div class="goals-h">Θα μάθεις</div><ul>{goal_li}</ul></div>{pre}</header>')
     if ch and ch.get('overview'):
-        sec.append(f'<section class="sec sec-sup" id="{sid("overview")}"><h2>Με μια ματιά <span class="badge b-sup">Συμπληρωματικό</span></h2>'
+        sec.append(f'<section class="sec sec-sup" id="{sid("overview")}"><h2>Με μια ματιά</h2>'
                    f'{ctx.md(ch["overview"][0]["text"])}</section>')
         entries.append(('Με μια ματιά', sid('overview')))
     # walkthrough
@@ -186,14 +186,14 @@ def chapter_html(ctx, no, module, lid, ch, toc):
                      f'<div class="wdots">{dots}</div><button class="wbtn wnext" aria-label="Επόμενο βήμα">Επόμενο →</button>'
                      f'<button class="wbtn wplay" aria-label="Παύση animation" title="Παύση/συνέχεια animation (Space)">❚❚</button>'
                      f'<button class="wbtn wmode" title="Εναλλαγή: ένα βήμα / όλα τα βήματα">Όλα τα βήματα</button></div>')
-    sec.append(f'<section class="sec sec-orig" id="{sid("walk")}"><h2>Οδηγός βημάτων <span class="badge b-orig">Από το πρωτότυπο · ελληνική απόδοση</span></h2>'
-               f'<p class="orig-note">Τα {len(steps)} βήματα του διαδραστικού μαθήματος, με τη σειρά τους. '
-               + ('Κάθε animated διάγραμμα έχει γίνει αριθμημένο, στατικό στιγμιότυπο· ' if ctx.mode == 'print' else 'Τα πακέτα κινούνται όπως στο πρωτότυπο (παύση με Space)· ') +
-               f'οι μετρικές πάνω από κάθε διάγραμμα είναι οι τιμές του πρωτοτύπου σε εκείνο το βήμα.</p>'
+    sec.append(f'<section class="sec sec-orig" id="{sid("walk")}"><h2>Οδηγός βημάτων</h2>'
+               f'<p class="orig-note">Τα {len(steps)} βήματα του κεφαλαίου, με τη σειρά τους. '
+               + ('Κάθε animated διάγραμμα έχει γίνει αριθμημένο, στατικό στιγμιότυπο· ' if ctx.mode == 'print' else 'Τα πακέτα κινούνται στο διάγραμμα (παύση με Space)· ') +
+               f'οι μετρικές πάνω από κάθε διάγραμμα δείχνουν τις τιμές του συστήματος σε εκείνο το βήμα.</p>'
                f'{legend_html(lesson)}<div class="walk" data-lesson="{lid}">{walk_ctrl}{"".join(stp)}</div></section>')
     entries.append(('Οδηγός βημάτων', sid('walk')))
     if ch and ch.get('deep'):
-        sec.append(f'<section class="sec sec-sup deep" id="{sid("deep")}"><h2>Εμβάθυνση <span class="badge b-sup">Συμπληρωματικό</span></h2>'
+        sec.append(f'<section class="sec sec-sup deep" id="{sid("deep")}"><h2>Εμβάθυνση</h2>'
                    f'{ctx.md(ch["deep"][0]["text"])}</section>')
         entries.append(('Εμβάθυνση', sid('deep')))
     if ch and ch.get('remember'):

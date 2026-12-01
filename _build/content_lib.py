@@ -358,8 +358,7 @@ def compare_html(arg, ctx):
         tag = 'cmp-a' if k == 0 else 'cmp-b'
         cells.append(f'<div class="cmp-cell {tag}"><div class="cmp-cap">{render_inline(cap)}</div>{svg}</div>')
     num = ctx.get('fig_next', lambda: '')()
-    return (f'<figure class="cmp">{"".join(cells)}<figcaption><b>Σχήμα {num}.</b> Σύγκριση «πριν» και «μετά» '
-            f'(βήματα από το πρωτότυπο μάθημα, σχεδιασμένα εκ νέου).</figcaption></figure>')
+    return (f'<figure class="cmp">{"".join(cells)}<figcaption><b>Σχήμα {num}.</b> Σύγκριση «πριν» και «μετά».</figcaption></figure>')
 
 
 # --------------------------------------------------------------- Q&A

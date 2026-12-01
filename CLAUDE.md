@@ -18,7 +18,7 @@
 - `build.py` — συναρμολόγηση κεφαλαίων (print/web). `book_print.py` — HTML→PDF με Chrome (2 περάσματα: outline → αριθμοί TOC), PyMuPDF: bookmarks (Μέρος > Κεφάλαιο > Ενότητα > Βήμα), running heads, folios, metadata. `book_web.py` + `templates/web.css` + `templates/web.js` — offline HTML. `book_cheat.py` (cheat sheet από `@cheat` + `content/cheat-00-intro.md`), `book_notes.py` (Obsidian notes), `book_coverage.py` (coverage report· διαβάζει bookmarks του τελικού PDF). Το γλωσσάρι παράγεται αυτόματα από όλα τα `:::define` (build.glossary_html). Μόνο τα γραμμένα κεφάλαια μπαίνουν στα παραδοτέα· τα υπόλοιπα εμφανίζονται ως «σύντομα».
 - `templates/book.css`, `templates/diagram.css` (CSS variables, light + `[data-theme=dark]`).
 - `fonts.py` + `assets/fonts/*.woff2` (Inter, Source Serif 4, JetBrains Mono — latin/latin-ext/greek, OFL). `assets/ttf/` για stamping στο PDF.
-- `content/NN-<lesson-id>.md` — ελληνικό περιεχόμενο ανά κεφάλαιο. `content/front-*.md`, `content/back-*.md` — front/back matter (ΕΚΚΡΕΜΟΥΝ).
+- `content/NN-<lesson-id>.md` — ελληνικό περιεχόμενο ανά κεφάλαιο. `content/front-*.md`, `content/back-*.md` — front/back matter.
 
 ## Μορφή αρχείου κεφαλαίου (`content/NN-id.md`)
 ```
@@ -45,7 +45,8 @@ DSL διαγράμματος (```dg Λεζάντα): `n id type[:color[:glyph]] 
 
 ## Γλώσσα & στυλ
 - Φυσικά ελληνικά· καθιερωμένοι αγγλικοί όροι μένουν αγγλικά (Load Balancer, Caching, Sharding, Replication, Message Queue, CAP…). Πρώτη εμφάνιση όρου → ορισμός στα ελληνικά (:::define). Labels διαγραμμάτων/κώδικας στα αγγλικά.
-- Σαφής διάκριση: «Οδηγός βημάτων — Από το πρωτότυπο · ελληνική απόδοση» vs «Συμπληρωματικό». Όχι αυτούσια αντιγραφή αγγλικού κειμένου (το site δεν δηλώνει άδεια → πνευματικά δικαιώματα του δημιουργού)· παράφραση/απόδοση με αναφορά και σύνδεσμο.
+- **Χωρίς αναφορές στην πηγή στα παραδοτέα** (απόφαση χρήστη, 1/12/2026): κανένα badge «Από το πρωτότυπο»/«Συμπληρωματικό», κανένας σύνδεσμος/όνομα του αρχικού site ή δημιουργού σε HTML/PDF/Notes/Cheat Sheet. Στο κείμενο λέμε «κεφάλαιο», «Οδηγός βημάτων», «βιβλίο» — όχι «μάθημα»/«πρωτότυπο». Όχι αυτούσια αντιγραφή αγγλικού κειμένου· μόνο απόδοση/παράφραση.
+- **Ορθότητα:** κάθε ισχυρισμός/αριθμός πρέπει να είναι τεχνικά σωστός· ο έλεγχος ορθότητας καταγράφεται στο `FACT-CHECK.md`.
 - Σχεδίαση: minimal, φωτεινό φόντο, Source Serif 4 (σώμα) / Inter (τίτλοι) / JetBrains Mono (κώδικας, διαγράμματα). Χρώμα ανά Μέρος (PART_COLOR στο content_lib.py).
 
 ## Εντολές
