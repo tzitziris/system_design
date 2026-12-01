@@ -1,0 +1,13 @@
+import { chromium } from 'playwright-core';
+import fs from 'fs';
+const [,, bundlePath, out] = process.argv;
+const js = fs.readFileSync(bundlePath, 'utf8') + ';window.__NF=nf;window.__MODS=s;window.__RM=Rm;window.__JM=jm;window.__CH=o;window.__IC=n;';
+const browser = await chromium.launch({ channel: 'chrome', headless: true });
+const page = await browser.newPage();
+await page.route('**/assets/index-*.js', r => r.fulfill({ status: 200, contentType: 'application/javascript', body: js }));
+await page.goto('https://designed-to-scale.vercel.app/', { waitUntil: 'networkidle' });
+await page.waitForTimeout(1000);
+const data = await page.evaluate(() => { const RM=window.__RM; const chips={}; for (const [id,l] of Object.entries(window.__NF)) { chips[id]=l.steps.map(st=>l.metrics.map(k=>{const m=RM[k]; const v=st.metrics?st.metrics[k]:null; let txt='—', lvl=null; try{ if(v!==null&&v!==undefined){ txt=m&&m.fmt?String(m.fmt(v)):String(v); lvl=m&&m.level?m.level(v):null; } }catch(e){txt=String(v)} return {key:k,label:m?String(m.label):k,value:txt,level:lvl}; })); } const legend={}; for (const [k,v] of Object.entries(window.__JM)) legend[k]=Array.isArray(v)?String(v[1]):String(v); return JSON.stringify({ modules: window.__MODS, lessons: window.__NF, chips, legend, chapters: window.__CH, icons: window.__IC }, (k, v) => typeof v === 'function' ? '[fn]' : v); });
+fs.writeFileSync(out, data);
+console.log('bytes', data.length);
+await browser.close();

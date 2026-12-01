@@ -1,0 +1,2 @@
+{ "name": "system-design-handbook-build", "private": true, "type": "module",
+  "dependencies": { "playwright-core": "1.49.1", "@fontsource/inter": "5.1.1", "@fontsource/source-serif-4": "5.1.1", "@fontsource/jetbrains-mono": "5.1.1" } }

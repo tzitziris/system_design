@@ -1,0 +1,156 @@
+/* ---- Diagram palette (light) ------------------------------------------ */
+:root {
+  --dg-ink: #24272d; --dg-muted: #8a8f98; --dg-line: #3b4049; --dg-paper: #ffffff; --dg-zone: #f6f4ef; --dg-zone-b: #cfc8ba;
+  --blue-f: #eaf1fd; --blue-s: #3a6fd2; --blue-i: #2b5cb8;
+  --orange-f: #fdf0e1; --orange-s: #dd7a21; --orange-i: #b9600f;
+  --green-f: #e8f5ea; --green-s: #3d9a4d; --green-i: #2c7a3a;
+  --purple-f: #f1ecfd; --purple-s: #7a5bd6; --purple-i: #6343c0;
+  --yellow-f: #fdf6d9; --yellow-s: #c49306; --yellow-i: #9a7300;
+  --slate-f: #f0f2f5; --slate-s: #687384; --slate-i: #4c5666;
+  --teal-f: #e3f4f3; --teal-s: #2b9a94; --teal-i: #1d7974;
+  --red-f: #fdecec; --red-s: #d64545; --red-i: #b42f2f;
+  --k-req: #2f3a4d; --k-res: #3d9a4d; --k-write: #dd7a21; --k-msg: #7a5bd6; --k-mine: #c2418f; --k-heavy: #b9600f;
+  --k-ping: #2b9a94; --k-poison: #b42f2f; --k-slow: #c49306; --k-kill: #d64545; --k-empty: #a0a6b0; --k-push: #2b5cb8;
+}
+.dg { display: block; max-width: 100%; height: auto; margin: 0 auto; overflow: visible;
+  font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace; }
+.dg text { fill: var(--dg-ink); font-size: 11px; }
+.dg .zone { fill: var(--dg-zone); stroke: var(--dg-zone-b); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.dg .zone-l { font-size: 9px; letter-spacing: .06em; fill: var(--dg-muted); font-weight: 600; }
+/* links */
+.dg .lk { fill: none; stroke: var(--dg-line); stroke-width: 1.6; }
+.dg .lk.k-idle { stroke: #5d636d; }
+.dg .lk.k-req { stroke: var(--k-req); stroke-width: 1.8; }
+.dg .lk.k-write { stroke: var(--k-write); stroke-width: 1.9; }
+.dg .lk.k-msg { stroke: var(--k-msg); stroke-width: 1.9; }
+.dg .lk.k-mine { stroke: var(--k-mine); stroke-width: 1.9; }
+.dg .lk.k-heavy { stroke: var(--k-heavy); stroke-width: 2.4; }
+.dg .lk.k-ping { stroke: var(--k-ping); stroke-dasharray: 2 4; stroke-linecap: round; }
+.dg .lk.k-poison { stroke: var(--k-poison); stroke-width: 1.9; }
+.dg .lk.k-slow { stroke: var(--k-slow); stroke-width: 2.2; }
+.dg .lk.k-kill { stroke: var(--k-kill); stroke-dasharray: 6 4; }
+.dg .lk.k-empty { stroke: var(--k-empty); stroke-dasharray: 4 4; }
+.dg .lk.k-push { stroke: var(--k-push); stroke-width: 1.9; }
+.dg .lk.s-dashed { stroke-dasharray: 6 5; }
+.dg .lk.s-off { stroke: var(--dg-muted); stroke-dasharray: 3 5; stroke-width: 1.3; opacity: .85; }
+.dg .lk.s-beat { stroke: var(--k-ping); stroke-dasharray: 1.5 5; stroke-linecap: round; stroke-width: 2; }
+.dg .lk.s-cut { stroke: var(--red-s); stroke-dasharray: 7 5; opacity: .8; }
+.dg .lk.k-fail { stroke: var(--red-s); }
+.ah { fill: var(--dg-line); }
+.ah-idle { fill: #5d636d; } .ah-req { fill: var(--k-req); } .ah-res { fill: var(--k-res); } .ah-write { fill: var(--k-write); }
+.ah-msg { fill: var(--k-msg); } .ah-mine { fill: var(--k-mine); } .ah-heavy { fill: var(--k-heavy); } .ah-ping { fill: var(--k-ping); }
+.ah-poison { fill: var(--k-poison); } .ah-slow { fill: var(--k-slow); } .ah-kill { fill: var(--k-kill); } .ah-empty { fill: var(--k-empty); }
+.ah-push { fill: var(--k-push); } .ah-muted { fill: var(--dg-muted); } .ah-fail { fill: var(--red-s); }
+/* packets */
+.dg .pkt { stroke: var(--dg-paper); stroke-width: 1.5; fill: var(--k-req); }
+.dg .pkt.k-res { fill: var(--k-res); } .dg .pkt.k-write { fill: var(--k-write); } .dg .pkt.k-msg { fill: var(--k-msg); }
+.dg .pkt.k-mine { fill: var(--k-mine); } .dg .pkt.k-heavy { fill: var(--k-heavy); } .dg .pkt.k-ping { fill: var(--k-ping); }
+.dg .pkt.k-poison { fill: var(--k-poison); } .dg .pkt.k-slow { fill: var(--k-slow); } .dg .pkt.k-kill { fill: var(--k-kill); }
+.dg .pkt.k-empty { fill: var(--k-empty); } .dg .pkt.k-push { fill: var(--k-push); }
+/* nodes */
+.dg .node .bg { stroke-width: 1.4; }
+.dg .node .band { stroke: none; }
+.dg .node .cap { fill: none; stroke-width: 1.2; opacity: .7; }
+.dg .nl { font-size: 11px; font-weight: 600; }
+.dg .ns { font-size: 9px; fill: var(--dg-muted); }
+.dg .ic { stroke: currentColor; }
+.dg .c-blue .bg { fill: var(--blue-f); stroke: var(--blue-s); } .dg .c-blue .band, .dg .c-blue.qm { fill: var(--blue-s); } .dg .c-blue .ic, .dg .c-blue .cap { color: var(--blue-i); stroke: var(--blue-i); }
+.dg .c-orange .bg { fill: var(--orange-f); stroke: var(--orange-s); } .dg .c-orange .band { fill: var(--orange-s); } .dg .c-orange .ic, .dg .c-orange .cap { color: var(--orange-i); stroke: var(--orange-i); }
+.dg .c-green .bg { fill: var(--green-f); stroke: var(--green-s); } .dg .c-green .band { fill: var(--green-s); } .dg .c-green .ic, .dg .c-green .cap { color: var(--green-i); stroke: var(--green-i); }
+.dg .c-purple .bg { fill: var(--purple-f); stroke: var(--purple-s); } .dg .c-purple .band { fill: var(--purple-s); } .dg .c-purple .ic, .dg .c-purple .cap { color: var(--purple-i); stroke: var(--purple-i); }
+.dg .c-yellow .bg { fill: var(--yellow-f); stroke: var(--yellow-s); } .dg .c-yellow .band { fill: var(--yellow-s); } .dg .c-yellow .ic, .dg .c-yellow .cap { color: var(--yellow-i); stroke: var(--yellow-i); }
+.dg .c-slate .bg { fill: var(--slate-f); stroke: var(--slate-s); } .dg .c-slate .band { fill: var(--slate-s); } .dg .c-slate .ic, .dg .c-slate .cap { color: var(--slate-i); stroke: var(--slate-i); }
+.dg .c-teal .bg { fill: var(--teal-f); stroke: var(--teal-s); } .dg .c-teal .band { fill: var(--teal-s); } .dg .c-teal .ic, .dg .c-teal .cap { color: var(--teal-i); stroke: var(--teal-i); }
+.dg .node.hot .bg { fill: var(--red-f); stroke: var(--red-s); stroke-width: 2; }
+.dg .node.hot .band { fill: var(--red-s); }
+.dg .node.dead .bg { fill: #eceae6; stroke: #9a958c; stroke-dasharray: 4 3; }
+.dg .node.dead .band { fill: #9a958c; } .dg .node.dead .nl { fill: #8b867d; } .dg .node.dead .ic { color: #9a958c; stroke: #9a958c; }
+.dg .node.dead .strike { stroke: var(--red-s); stroke-width: 2; opacity: .75; }
+.dg .node.dim { opacity: .45; }
+.dg .ghost { fill: none; stroke: var(--dg-muted); stroke-width: 1.3; stroke-dasharray: 5 4; }
+.dg .n-device .bg { fill: var(--dg-paper); stroke: var(--slate-s); }
+.dg .cpu-t { fill: #dfe1e5; } .dg .cpu-f.lo { fill: var(--green-s); } .dg .cpu-f.mid { fill: var(--yellow-s); } .dg .cpu-f.hi { fill: var(--red-s); }
+.dg .cpu-l { font-size: 8.5px; fill: var(--dg-muted); }
+/* pills */
+.dg .pill rect { fill: var(--dg-paper); stroke: #c9c4ba; stroke-width: 1; }
+.dg .pill text { font-size: 9.5px; fill: var(--dg-ink); }
+.dg .pill .pic { stroke: currentColor; color: var(--dg-muted); }
+.dg .pill.t-red rect { fill: var(--red-f); stroke: var(--red-s); } .dg .pill.t-red text { fill: var(--red-i); } .dg .pill.t-red .pic { color: var(--red-i); }
+.dg .pill.t-green rect { fill: var(--green-f); stroke: var(--green-s); } .dg .pill.t-green text { fill: var(--green-i); } .dg .pill.t-green .pic { color: var(--green-i); }
+.dg .pill.t-amber rect { fill: var(--yellow-f); stroke: var(--yellow-s); } .dg .pill.t-amber text { fill: var(--yellow-i); } .dg .pill.t-amber .pic { color: var(--yellow-i); }
+.dg .pill.t-violet rect { fill: var(--purple-f); stroke: var(--purple-s); } .dg .pill.t-violet text { fill: var(--purple-i); } .dg .pill.t-violet .pic { color: var(--purple-i); }
+.dg .pill.t-gray rect { fill: var(--slate-f); stroke: #b9bec7; } .dg .pill.t-gray text { fill: var(--slate-i); }
+/* crowd */
+.dg .crowd .bg { fill: var(--dg-zone); stroke: var(--dg-zone-b); stroke-width: 1.2; }
+.dg .person circle, .dg .person rect { stroke: var(--dg-ink); stroke-width: .9; }
+.dg .person.p1 * { fill: #b9cdf3; } .dg .person.p2 * { fill: #f6c79a; } .dg .person.p3 * { fill: #bfe0c2; } .dg .person.p4 * { fill: #d6c8f5; } .dg .person.p5 * { fill: #f3e09c; }
+/* queue */
+.dg .queue .qbg { fill: var(--dg-paper); stroke: #b9b3a6; stroke-width: 1; }
+.dg .queue .qm { fill: var(--orange-s); }
+.dg .queue.c-blue .qm { fill: var(--blue-s); } .dg .queue.c-purple .qm { fill: var(--purple-s); } .dg .queue.c-green .qm { fill: var(--green-s); }
+/* ring */
+.dg .ring .rc { fill: none; stroke: #d8d3c9; stroke-width: 9; }
+.dg .ring .arc { fill: none; stroke-width: 5; opacity: .55; }
+.dg .ring .arc.c-blue { stroke: var(--blue-s); } .dg .ring .arc.c-orange { stroke: var(--orange-s); } .dg .ring .arc.c-green { stroke: var(--green-s); }
+.dg .ring .arc.c-purple { stroke: var(--purple-s); } .dg .ring .arc.c-yellow { stroke: var(--yellow-s); } .dg .ring .arc.c-slate { stroke: var(--slate-s); }
+.dg .ring .key { stroke: var(--dg-paper); stroke-width: 1.2; }
+.dg .ring .key.c-blue { fill: var(--blue-s); } .dg .ring .key.c-orange { fill: var(--orange-s); } .dg .ring .key.c-green { fill: var(--green-s); }
+.dg .ring .key.c-purple { fill: var(--purple-s); } .dg .ring .key.c-yellow { fill: var(--yellow-s); }
+.dg .ring .key.moved { stroke: var(--red-s); stroke-width: 2; }
+.dg .cutx circle { fill: var(--dg-paper); stroke: var(--red-s); stroke-width: 1.5; } .dg .cutx path { stroke: var(--red-s); stroke-width: 2; stroke-linecap: round; }
+
+/* ---- Step chrome (chips, changes, panels) ------------------------------ */
+.chips { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 8px; }
+.chip { border: 1px solid var(--rule, #e3ded4); border-radius: 7px; padding: 3px 8px 4px; background: var(--chip-bg, #fbfaf7); min-width: 64px; }
+.chip b { display: block; font: 600 7.4pt/1.2 "Inter", sans-serif; letter-spacing: .05em; text-transform: uppercase; color: var(--muted, #6b6f76); }
+.chip span { font: 600 9.5pt/1.3 "JetBrains Mono", monospace; color: var(--ink, #1f2328); }
+.chip.good { border-left: 3px solid var(--green-s); } .chip.warn { border-left: 3px solid var(--yellow-s); } .chip.bad { border-left: 3px solid var(--red-s); }
+.chip.bad span { color: var(--red-i); } .chip.warn span { color: var(--yellow-i); }
+.changes { list-style: none; margin: 6px 0 0; padding: 0; font: 8.6pt/1.45 "JetBrains Mono", monospace; }
+.changes li { padding: 0 0 0 1.4em; text-indent: -1.4em; }
+.changes .add::first-letter { color: var(--green-s); font-weight: 700; }
+.changes .chg::first-letter { color: var(--yellow-i); font-weight: 700; }
+.changes .del::first-letter { color: var(--red-s); font-weight: 700; }
+.panel { border: 1px solid var(--rule, #e3ded4); border-radius: 9px; background: var(--chip-bg, #fbfaf7); padding: 8px 10px; margin: 8px 0 0; break-inside: avoid; }
+.pn-h { display: flex; align-items: center; gap: 6px; font: 700 7.6pt/1.3 "Inter", sans-serif; text-transform: uppercase; letter-spacing: .06em; color: var(--muted, #6b6f76); margin-bottom: 5px; }
+.pn-lines { font: 8.6pt/1.5 "JetBrains Mono", monospace; white-space: pre-wrap; color: var(--ink, #1f2328); }
+.pn-w { color: var(--red-i); font-weight: 600; }
+.pn-a { color: var(--green-i); }
+.pn-c { color: var(--muted, #6b6f76); font-style: italic; }
+.pn-t { font-weight: 700; border-top: 1px solid var(--rule, #e3ded4); margin-top: 2px; padding-top: 2px; }
+.pn-bars { display: grid; gap: 3px; font: 8.2pt/1.3 "JetBrains Mono", monospace; }
+.pb-r { display: grid; grid-template-columns: minmax(80px, 30%) 1fr minmax(52px, auto); gap: 8px; align-items: center; }
+.pb-r.pb-b { font-weight: 700; }
+.pb-t { position: relative; height: 9px; background: rgba(120, 110, 90, .12); border-radius: 4px; }
+.pb-f { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: var(--slate-s); }
+.pb-f.t-red { background: var(--red-s); } .pb-f.t-green { background: var(--green-s); } .pb-f.t-amber { background: var(--yellow-s); }
+.pb-f.t-violet { background: var(--purple-s); } .pb-f.t-gray { background: #a6abb3; } .pb-f.t-blue { background: var(--blue-s); } .pb-f.t-orange { background: var(--orange-s); }
+.pb-n { color: var(--muted, #6b6f76); text-align: right; }
+.hockey { width: 100%; max-width: 300px; display: block; font: 8px "JetBrains Mono", monospace; }
+.hockey text { fill: var(--muted, #6b6f76); }
+.hk-ax { fill: none; stroke: #b9b3a6; } .hk-c { fill: none; stroke: var(--blue-s); stroke-width: 2; } .hk-m { stroke: #b9b3a6; stroke-dasharray: 3 3; }
+.hk-d.good { fill: var(--green-s); } .hk-d.warn { fill: var(--yellow-s); } .hk-d.bad { fill: var(--red-s); }
+.ii { vertical-align: -2px; flex: none; }
+
+/* ---- Dark theme for diagrams (used by the offline HTML) ---------------- */
+[data-theme="dark"] {
+  --dg-ink: #e7e3dc; --dg-muted: #9a978f; --dg-line: #c9c4bb; --dg-paper: #23252a; --dg-zone: #2a2c31; --dg-zone-b: #4a4c52;
+  --blue-f: #1f2b40; --blue-s: #6d9bf0; --blue-i: #9dbcf6;
+  --orange-f: #3a2a1b; --orange-s: #f0a052; --orange-i: #f6be86;
+  --green-f: #1d3322; --green-s: #6cc27b; --green-i: #9bd8a5;
+  --purple-f: #2c2442; --purple-s: #a68cf0; --purple-i: #c4b3f6;
+  --yellow-f: #3a321a; --yellow-s: #e2bb3c; --yellow-i: #efd27a;
+  --slate-f: #2b2f36; --slate-s: #9aa4b3; --slate-i: #c0c7d1;
+  --teal-f: #1b3534; --teal-s: #5cc4bd; --teal-i: #8fd9d4;
+  --red-f: #3d2020; --red-s: #f07272; --red-i: #f6a0a0;
+  --k-req: #d8dde6; --k-res: #6cc27b; --k-write: #f0a052; --k-msg: #a68cf0; --k-mine: #ec7fc0; --k-heavy: #f6be86;
+  --k-ping: #5cc4bd; --k-poison: #f07272; --k-slow: #e2bb3c; --k-kill: #f07272; --k-empty: #7d838d; --k-push: #6d9bf0;
+}
+[data-theme="dark"] .dg .lk.k-idle { stroke: #a9a49b; }
+[data-theme="dark"] .ah-idle { fill: #a9a49b; }
+[data-theme="dark"] .dg .node.dead .bg { fill: #2a2a2a; stroke: #6e6a63; }
+[data-theme="dark"] .dg .cpu-t { fill: #3a3d43; }
+[data-theme="dark"] .dg .pill rect { stroke: #55575d; }
+[data-theme="dark"] .dg .ring .rc { stroke: #3c3e44; }
+[data-theme="dark"] .dg .queue .qbg { stroke: #55575d; }
+[data-theme="dark"] .dg .person circle, [data-theme="dark"] .dg .person rect { stroke: #1a1b1e; }

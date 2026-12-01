@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-01",
+  "lessons": 40,
+  "sample": [
+    {
+      "lesson": "request-lifecycle",
+      "step": 4,
+      "labels": 9,
+      "metrics": 5
+    },
+    {
+      "lesson": "load-balancing",
+      "step": 6,
+      "labels": 10,
+      "metrics": 5
+    },
+    {
+      "lesson": "caching",
+      "step": 7,
+      "labels": 13,
+      "metrics": 4
+    },
+    {
+      "lesson": "consistent-hashing",
+      "step": 7,
+      "labels": 4,
+      "metrics": 3
+    },
+    {
+      "lesson": "cap",
+      "step": 5,
+      "labels": 7,
+      "metrics": 4
+    },
+    {
+      "lesson": "queues",
+      "step": 7,
+      "labels": 9,
+      "metrics": 4
+    },
+    {
+      "lesson": "rate-limiting",
+      "step": 7,
+      "labels": 13,
+      "metrics": 4
+    },
+    {
+      "lesson": "sagas",
+      "step": 7,
+      "labels": 16,
+      "metrics": 3
+    },
+    {
+      "lesson": "authorization",
+      "step": 5,
+      "labels": 12,
+      "metrics": 3
+    },
+    {
+      "lesson": "testing",
+      "step": 10,
+      "labels": 13,
+      "metrics": 3
+    },
+    {
+      "lesson": "hld-lld",
+      "step": 4,
+      "labels": 13,
+      "metrics": 3
+    },
+    {
+      "lesson": "design-url-shortener",
+      "step": 12,
+      "labels": 11,
+      "metrics": 4
+    },
+    {
+      "lesson": "design-news-feed",
+      "step": 11,
+      "labels": 13,
+      "metrics": 4
+    },
+    {
+      "lesson": "design-chat",
+      "step": 11,
+      "labels": 12,
+      "metrics": 4
+    }
+  ]
+}
