@@ -20,13 +20,14 @@
   /* ---------- nav ---------- */
   $('#menu').onclick = function () { document.body.classList.toggle('nav'); };
   $('.backdrop').onclick = function () { document.body.classList.remove('nav'); };
-  $$('.side .gh').forEach(function (g) { g.onclick = function (e) { if (e.target.closest('a')) return; g.parentElement.classList.toggle('open'); }; });
+  $$('.side .gh').forEach(function (g) { g.onclick = function (e) { var grp = g.parentElement; if (e.target.closest('a')) { grp.classList.add('open'); return; } grp.classList.toggle('open'); }; });
 
   function show(id, anchor) {
     var page = document.getElementById(id) || pages[0];
     pages.forEach(function (p) { p.classList.toggle('on', p === page); });
     $$('.side .it').forEach(function (i) { i.classList.toggle('cur', i.dataset.page === page.id); });
     var cur = $('.side .it.cur'); if (cur) { var g = cur.closest('.grp'); if (g) g.classList.add('open'); }
+    if (page.id.indexOf('part-') === 0) { var pg = $('.side .grp[data-part="' + page.id.slice(5) + '"]'); if (pg) pg.classList.add('open'); }
     document.body.classList.remove('nav');
     pauseOthers(page);
     if (page.classList.contains('chapter')) { initWalk(page); }
